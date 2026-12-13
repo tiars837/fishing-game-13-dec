@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater Ledger — a day of fishing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="lake" width="1280" height="720"></canvas>
+
+  <header id="hud">
+    <div class="hud-left">
+      <div id="day-clock">
+        <span id="day-label">Day 1</span>
+        <span id="clock-label">6:00</span>
+        <span id="phase-label">first light</span>
+      </div>
+      <div id="sun-arc"><div id="sun-dot"></div></div>
+    </div>
+    <div class="hud-mid">
+      <div id="spot-bar"></div>
+    </div>
+    <div class="hud-right">
+      <div class="purse" title="Coins in your purse">
+        <span class="coin-icon"></span><span id="coins">40</span>
+      </div>
+      <button id="creel-btn" title="Open the ledger (L)">
+        Creel <span id="creel-count">0</span> · <span id="creel-value">0</span>c
+      </button>
+      <button id="sound-btn" title="Toggle sound (M)">Sound on</button>
+    </div>
+  </header>
+
+  <div id="banner"></div>
+
+  <div id="power-wrap" class="hidden">
+    <div id="power-label">CAST POWER</div>
+    <div id="power-track">
+      <div id="power-zone-near"></div>
+      <div id="power-zone-mid"></div>
+      <div id="power-zone-far"></div>
+      <div id="power-fill"></div>
+      <div id="power-needle"></div>
+    </div>
+    <div id="power-zones"><span>shallows</span><span>weed edge</span><span>deep water</span></div>
+  </div>
+
+  <div id="fight-wrap" class="hidden">
+    <div id="fight-top">
+      <span id="fight-name">Something is on!</span>
+      <span id="fight-state"></span>
+    </div>
+    <div class="meter-row">
+      <span class="meter-label">LINE</span>
+      <div id="tension-track"><div id="tension-fill"></div><div id="tension-danger"></div></div>
+    </div>
+    <div class="meter-row">
+      <span class="meter-label">FISH</span>
+      <div id="distance-track"><div id="distance-fill"></div><span id="distance-text"></span></div>
+    </div>
+  </div>
+
+  <footer id="hint-bar">
+    <span id="hint">Hold <b>Space</b> or press-and-hold to charge your cast, release to throw.</span>
+    <span id="gear-line"></span>
+  </footer>
+
+  <section id="catch-card" class="panel hidden" aria-live="polite">
+    <div id="catch-ribbon">Caught!</div>
+    <canvas id="catch-art" width="420" height="190"></canvas>
+    <h2 id="catch-name">Sun Perch</h2>
+    <p id="catch-facts"></p>
+    <p id="catch-note"></p>
+    <button id="catch-keep">Into the creel</button>
+  </section>
+
+  <section id="ledger" class="panel hidden">
+    <div id="ledger-head">
+      <h2>The Stillwater Ledger</h2>
+      <div id="ledger-tabs">
+        <button data-tab="creel" class="tab active">Creel</button>
+        <button data-tab="journal" class="tab">Journal</button>
+        <button data-tab="tackle" class="tab">Tackle &amp; Spots</button>
+      </div>
+      <button id="ledger-close" title="Close (Esc)">✕</button>
+    </div>
+    <div id="ledger-body"></div>
+    <div id="ledger-foot"></div>
+  </section>
+
+  <section id="day-summary" class="panel hidden">
+    <h2 id="summary-title">Dusk settles on the lake</h2>
+    <div id="summary-body"></div>
+    <button id="summary-next">Sleep, and fish tomorrow</button>
+  </section>
+
+  <section id="title-card" class="panel">
+    <h1>Stillwater Ledger</h1>
+    <p class="subtitle">One lake, one rod, one long day. Cast into the shallows or the deep,
+      read the bobber, play the fish on a singing line — then sell the creel,
+      mend your tackle, and write it all in the ledger.</p>
+    <ul class="how">
+      <li><b>Hold &amp; release</b> Space / mouse to cast. Where the bobber lands decides what can find it.</li>
+      <li><b>Watch the bobber.</b> Nibbles are gossip; the plunge is the bite. Strike on the plunge.</li>
+      <li><b>Hold to reel, ease off on the surge.</b> A snapped line tells no stories.</li>
+      <li>Dawn and dusk stir the rare ones. The deep channel keeps the oldest secret.</li>
+    </ul>
+    <button id="title-start">Take up the rod</button>
+    <p class="fineprint">Keys: Space cast / strike / reel · 1-3 spots · L ledger · M sound · Esc close</p>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
